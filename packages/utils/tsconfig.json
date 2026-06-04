@@ -1,0 +1,34 @@
+{
+    "compilerOptions": {
+        "rootDir": "./src",
+        "outDir": "./dist",
+        "module": "NodeNext",
+        "target": "ES2023",
+        "moduleResolution": "bundler",
+        "paths": {
+            "@workspace/database/*": [
+                "../database/src/*"
+            ],
+            "@workspace/utils/*": [
+                "./src/*"
+            ]
+        },
+        // For nodejs:
+        // "lib": ["esnext"],
+        // "types": ["node"],
+        // and npm install -D @types/node
+        // Other Outputs
+        "sourceMap": true,
+        "declaration": true,
+        "declarationMap": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "strict": true,
+        "esModuleInterop": true,
+        "isolatedModules": true,
+        "noUncheckedSideEffectImports": true,
+        "moduleDetection": "force",
+        "skipLibCheck": true
+    },
+    "include": ["src", "../types/*.d.ts"]
+}

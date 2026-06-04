@@ -1,0 +1,17 @@
+{
+   "compilerOptions": {
+      "rootDir": "./src",
+      "outDir": "./dist",
+      "module": "NodeNext",
+      "target": "ES2023",
+      "rewriteRelativeImportExtensions": true,
+      "declaration": true,
+      "moduleResolution": "node16",
+      "esModuleInterop": true,
+      "allowSyntheticDefaultImports": true,
+      "skipLibCheck": true,
+      "forceConsistentCasingInFileNames": true,
+      "isolatedModules": true,
+      "strict": true
+   }
+}
