@@ -43,12 +43,15 @@ export async function POST(req: NextRequest) {
             "4000",
         );
 
-        return Response.json({
-            success: true,
-            data: {
-                token,
+        return Response.json(
+            {
+                success: true,
+                data: {
+                    token,
+                },
             },
-        });
+            { status: 201 },
+        );
     } catch (err) {
         return Response.json(
             {

@@ -15,6 +15,7 @@
     "typescript": "^6.0.3"
   },
   "dependencies": {
+    "@workspace/agent": "workspace:*",
     "ws": "^8.21.0"
   }
 }
