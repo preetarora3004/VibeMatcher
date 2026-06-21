@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     try {
         const isUser = await client.user.findUnique({
             where: {
-                username,
+                username: username,
             },
         });
 

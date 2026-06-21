@@ -6,14 +6,14 @@ import WebSocket from "ws";
 import "dotenv/config";
 
 export async function POST(req: NextRequest) {
-    const ws = new WebSocket(`ws://localhost:8080?secret=${process.env.WS_SECRET}`);
+    const ws = new WebSocket(`ws://localhost:8080?${process.env.WS_SECRET}`);
     const session = await getServerSession(authOptions);
     const body = await req.json();
     const { prompt, name } = body ?? null;
 
     //validator
 
-    if (!session || !session.user || !session.user!.id) {
+    if (!session || !session.user || !session.user.id) {
         return Response.json(
             {
                 success: false,
@@ -29,14 +29,16 @@ export async function POST(req: NextRequest) {
                 name,
                 userId: session.user.id,
             },
-        });
+        }); // roleback
 
         await new Promise((resolve, reject) => {
             const timeout = setTimeout(() => {
                 reject(new Error("WebSocket connection timeout"));
             }, 5000);
 
-            ws.on("open", () => {
+            if (ws.readyState === WebSocket.OPEN) {
+                console.log("K");
+                console.log("inside");
                 clearTimeout(timeout);
 
                 ws.send(
@@ -47,20 +49,25 @@ export async function POST(req: NextRequest) {
                     }),
                 );
                 ws.close();
+                console.log("Flag1");
                 resolve(null);
-            });
+            }
 
             ws.on("error", (error) => {
+                console.log("Flag2");
                 reject(error);
             });
         });
 
-        return Response.json({
-            success: true,
-            data: {
-                id: project.id,
+        return Response.json(
+            {
+                success: true,
+                data: {
+                    id: project.id,
+                },
             },
-        }, {status: 201});
+            { status: 201 },
+        );
     } catch (err) {
         return Response.json(
             {
